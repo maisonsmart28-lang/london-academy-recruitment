@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Application Form | London Academy</title>
+<meta name="description" content="Apply to teach at London Academy, a British-curriculum school network in Casablanca and Rabat, Morocco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+#la-rf{--g:#254d23;--g2:#265612;--g3:#1b3a19;--gold:#d7cb91;--gold2:#b9a95e;--ink:#262826;--txt:#5f6163;--mut:#8a8c8e;--line:#e3e1d8;--bg:#f7f5ee;--card:#fff;--err:#b3261e;--r:14px;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--txt);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+#la-rf *,#la-rf *::before,#la-rf *::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+#la-rf h1,#la-rf h2,#la-rf h3{font-family:Montserrat,sans-serif;color:var(--g);font-weight:400;margin:0;letter-spacing:.01em}
+#la-rf a{color:var(--g2)}
+#la-rf button{font-family:inherit}
+/* header */
+.rf-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
+.rf-nav.is-scrolled{box-shadow:0 6px 24px rgba(37,77,35,.08)}
+.rf-nav-in{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.rf-logo img{height:46px;width:auto;display:block}
+.rf-nav-r{display:flex;align-items:center;gap:10px}
+.rf-site{font-size:13px;font-weight:500;text-decoration:none;color:var(--g2);padding:8px 12px;border-radius:999px;transition:background .2s}
+.rf-site:hover{background:var(--bg)}
+.rf-lang{position:relative}
+.rf-lang-btn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--g);cursor:pointer;transition:border-color .2s,transform .2s}
+.rf-lang-btn:hover{border-color:var(--gold2)}
+.rf-lang-btn svg{transition:transform .2s}
+.rf-lang.open .rf-lang-btn svg{transform:rotate(180deg)}
+.rf-lang-menu{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.12);min-width:160px;padding:6px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .18s,transform .18s}
+.rf-lang.open .rf-lang-menu{opacity:1;transform:none;pointer-events:auto}
+.rf-lang-menu button{display:flex;width:100%;align-items:center;justify-content:space-between;border:0;background:none;padding:9px 12px;border-radius:8px;font-size:14px;color:var(--ink);cursor:pointer;text-align:left}
+.rf-lang-menu button:hover,.rf-lang-menu button[aria-checked=true]{background:var(--bg);color:var(--g)}
+/* hero */
+.rf-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--g3),var(--g) 60%,#2f5f2b);color:#fff}
+.rf-hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(215,203,145,.25);box-shadow:0 0 0 60px rgba(215,203,145,.05),0 0 0 140px rgba(215,203,145,.03)}
+.rf-hero-in{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:56px 20px 64px}
+.rf-eyebrow{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+#la-rf .rf-hero h1{color:#fff;font-size:clamp(28px,4.4vw,44px);font-weight:300;line-height:1.15;max-width:720px}
+.rf-hero p{max-width:680px;color:rgba(255,255,255,.82);margin:16px 0 0;font-size:16px}
+.rf-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.rf-pill{font-size:13px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(215,203,145,.35);color:#fff}
+/* layout */
+.rf-wrap{max-width:1040px;margin:0 auto;padding:0 20px 80px}
+.rf-progress{position:sticky;top:70px;z-index:40;background:var(--bg);padding:16px 0 12px;box-shadow:0 1px 0 var(--bg),-20px 0 0 var(--bg),20px 0 0 var(--bg)}
+.rf-steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+.rf-steps::-webkit-scrollbar{display:none}
+.rf-step{flex:1 0 auto;min-width:44px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px 6px 6px;font-size:12.5px;color:var(--mut);cursor:pointer;white-space:nowrap;transition:all .2s}
+.rf-step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bg);color:var(--g);font-size:12px;font-weight:600;flex:none}
+.rf-step.is-on{border-color:var(--g);color:var(--g);box-shadow:0 4px 14px rgba(37,77,35,.12)}
+.rf-step.is-on b{background:var(--g);color:#fff}
+.rf-step.is-done b{background:var(--gold);color:var(--g3)}
+.rf-step:hover{transform:translateY(-1px)}
+.rf-bar{height:4px;background:var(--line);border-radius:4px;margin-top:12px;overflow:hidden}
+.rf-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--gold2));transition:width .4s}
+.rf-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:34px clamp(18px,4vw,40px);box-shadow:0 10px 40px rgba(37,77,35,.06);margin-top:12px;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s}
+.rf-card .rf-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(215,203,145,.16),transparent 60%)}
+.rf-card:hover .rf-spot{opacity:1}
+.rf-sec{display:none}
+.rf-sec.is-on{display:block;animation:rfIn .45s ease both}
+@keyframes rfIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rf-sec-h{display:flex;align-items:flex-start;gap:16px;margin-bottom:8px}
+.rf-sec-n{font-family:Montserrat,sans-serif;font-size:13px;color:var(--gold2);font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+#la-rf .rf-sec h2{font-size:clamp(22px,3vw,28px);margin-top:4px}
+.rf-sec-intro{margin:6px 0 22px;color:var(--txt);max-width:720px}
+.rf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+.rf-f{display:flex;flex-direction:column;gap:7px;min-width:0}
+.rf-f.full{grid-column:1/-1}
+.rf-f>label,.rf-f>.rf-lbl{font-size:14px;font-weight:600;color:var(--ink)}
+.rf-req{color:var(--gold2);margin-left:3px}
+.rf-hint{font-size:12.5px;color:var(--mut);margin-top:-2px}
+#la-rf input[type=text],#la-rf input[type=email],#la-rf input[type=tel],#la-rf input[type=number],#la-rf input[type=date],#la-rf input[type=month],#la-rf select,#la-rf textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fcfbf7;border:1px solid var(--line);border-radius:10px;padding:11px 13px;transition:border-color .2s,box-shadow .2s,background .2s;appearance:none;-webkit-appearance:none}
+#la-rf textarea{min-height:110px;resize:vertical}
+#la-rf select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23254d23' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+#la-rf input:hover,#la-rf select:hover,#la-rf textarea:hover{border-color:#cfc9b3}
+#la-rf input:focus,#la-rf select:focus,#la-rf textarea:focus{outline:none;border-color:var(--g);background:#fff;box-shadow:0 0 0 4px rgba(37,77,35,.1)}
+.rf-f.has-err input,.rf-f.has-err select,.rf-f.has-err textarea,.rf-f.has-err .rf-opts{border-color:var(--err)!important}
+.rf-err{display:none;font-size:12.5px;color:var(--err)}
+.rf-f.has-err .rf-err{display:block}
+.rf-opts{display:flex;flex-wrap:wrap;gap:10px;border:1px solid transparent;border-radius:12px}
+.rf-opt{position:relative;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fcfbf7;border-radius:10px;padding:10px 14px;font-size:14.5px;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,transform .15s;user-select:none}
+.rf-opt:hover{border-color:var(--gold2);transform:translateY(-1px)}
+.rf-opt:active{transform:scale(.98)}
+.rf-opt input{position:absolute;opacity:0;pointer-events:none}
+.rf-opt .bx{width:18px;height:18px;border:1.6px solid #b8b4a3;border-radius:5px;display:grid;place-items:center;flex:none;transition:all .2s;background:#fff}
+.rf-opt input[type=radio]+.bx{border-radius:50%}
+.rf-opt input:checked+.bx{background:var(--g);border-color:var(--g)}
+.rf-opt input:checked+.bx::after{content:"";width:8px;height:8px;border-radius:2px;background:#fff}
+.rf-opt input[type=radio]:checked+.bx::after{border-radius:50%}
+.rf-opt:has(input:checked){border-color:var(--g);background:#f1f4ec}
+.rf-opt input:focus-visible+.bx{box-shadow:0 0 0 4px rgba(37,77,35,.18)}
+.rf-opts.col{flex-direction:column}
+.rf-opts.col .rf-opt{width:100%}
+.rf-sub{grid-column:1/-1;margin-top:6px;padding-top:18px;border-top:1px dashed var(--line)}
+#la-rf .rf-sub h3{font-size:17px;font-weight:500;margin-bottom:4px}
+/* repeat tables */
+.rf-rep{grid-column:1/-1;display:flex;flex-direction:column;gap:12px}
+.rf-row{position:relative;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:10px;padding:16px 16px 14px;border:1px solid var(--line);border-radius:12px;background:#fdfcf8;animation:rfIn .35s ease both}
+.rf-row .rf-f>label{font-size:12.5px;font-weight:600;color:var(--txt)}
+.rf-row-n{position:absolute;top:-10px;left:14px;background:var(--gold);color:var(--g3);font-size:11px;font-weight:700;border-radius:999px;padding:1px 9px}
+.rf-del{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--mut);cursor:pointer;display:grid;place-items:center;font-size:16px;line-height:1;transition:all .2s}
+.rf-del:hover{color:var(--err);border-color:var(--err)}
+.rf-add{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--g);color:var(--g);background:transparent;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,transform .2s}
+.rf-add:hover{background:#f1f4ec;transform:translateY(-1px)}
+.rf-wc{font-size:12px;color:var(--mut);text-align:right}
+.rf-wc.over{color:var(--err);font-weight:600}
+/* files */
+.rf-drop{position:relative;border:1.5px dashed #c9c3aa;border-radius:12px;padding:22px;text-align:center;background:#fcfbf7;transition:all .2s;cursor:pointer}
+.rf-drop:hover,.rf-drop.drag{border-color:var(--g);background:#f1f4ec}
+.rf-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.rf-drop strong{color:var(--g);font-weight:600}
+.rf-files{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.rf-file{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;background:#f1f4ec;border-radius:8px;padding:7px 10px;color:var(--ink)}
+.rf-file button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:16px}
+.rf-note{background:#faf6e6;border-left:3px solid var(--gold2);border-radius:8px;padding:12px 14px;font-size:14px;color:var(--ink)}
+.rf-alert{background:#fdecea;border-left:3px solid var(--err);border-radius:8px;padding:12px 14px;font-size:14px;color:#5c1712;display:none}
+.rf-alert.show{display:block}
+/* nav buttons */
+.rf-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.rf-btn{position:relative;display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:13px 24px;font-size:14px;font-weight:600;letter-spacing:.03em;cursor:pointer;transition:transform .2s ease,box-shadow .2s,background .2s;will-change:transform}
+.rf-btn.pri{background:var(--g);color:#fff;box-shadow:0 8px 22px rgba(37,77,35,.25)}
+.rf-btn.pri:hover{background:var(--g2);box-shadow:0 12px 28px rgba(37,77,35,.32)}
+.rf-btn.gho{background:transparent;color:var(--g);border:1px solid var(--line)}
+.rf-btn.gho:hover{border-color:var(--g)}
+.rf-btn:active{transform:scale(.97)!important}
+.rf-btn[disabled]{opacity:.6;cursor:wait}
+.rf-btn .sp{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rfSp .8s linear infinite;display:none}
+.rf-btn.busy .sp{display:inline-block}
+@keyframes rfSp{to{transform:rotate(360deg)}}
+.rf-saved{font-size:12.5px;color:var(--mut)}
+/* success */
+.rf-done{display:none;text-align:center;padding:30px 10px}
+.rf-done.show{display:block;animation:rfIn .5s ease both}
+.rf-check{width:74px;height:74px;border-radius:50%;background:#f1f4ec;display:grid;place-items:center;margin:0 auto 18px;border:2px solid var(--gold)}
+/* footer */
+.rf-foot{background:var(--g3);color:rgba(255,255,255,.75);font-size:13.5px}
+.rf-foot-in{max-width:1040px;margin:0 auto;padding:34px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.rf-foot a{color:var(--gold)!important;text-decoration:none}
+/* back to top */
+.rf-top{position:fixed;right:20px;bottom:22px;z-index:60;width:46px;height:46px;border-radius:50%;border:0;background:var(--g);color:#fff;box-shadow:0 10px 24px rgba(37,77,35,.3);cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:all .25s}
+.rf-top.show{opacity:1;transform:none;pointer-events:auto}
+.rf-top:hover{background:var(--g2)}
+/* reveal */
+.rf-rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rf-rv.in{opacity:1;transform:none}
+/* cursor */
+.rf-cur{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:1.5px solid var(--gold2);border-radius:50%;pointer-events:none;z-index:100;opacity:0;transition:width .2s,height .2s,margin .2s,opacity .2s,background .2s;mix-blend-mode:multiply}
+.rf-cur.on{opacity:.9}
+.rf-cur.big{width:46px;height:46px;margin:-23px 0 0 -23px;background:rgba(215,203,145,.18)}
+.rf-tap{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(215,203,145,.55);pointer-events:none;z-index:100;animation:rfTap .5s ease-out forwards}
+@keyframes rfTap{to{transform:scale(5);opacity:0}}
+.rf-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+@media (max-width:720px){
+ .rf-grid{grid-template-columns:1fr}
+ .rf-row{grid-template-columns:1fr!important}
+ .rf-logo img{height:36px}
+ .rf-site{display:none}
+ .rf-progress{top:60px}
+ .rf-step span{display:none}
+ .rf-step{padding:6px;justify-content:center}
+ .rf-actions{flex-wrap:wrap}
+ .rf-actions .rf-btn{flex:1;justify-content:center}
+ .rf-saved{order:3;width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){#la-rf *{animation:none!important;transition:none!important}.rf-rv{opacity:1;transform:none}}
+@media (hover:none){.rf-cur{display:none}}
+</style>
+</head>
+<body style="margin:0">
+<div id="la-rf">
+ <header class="rf-nav" id="rfNav">
+  <div class="rf-nav-in">
+   <a class="rf-logo" href="https://londonacademy.ma/" aria-label="London Academy"><img src="https://londonacademy.ma/wp-content/uploads/2024/09/logo-1.png" alt="London Academy – أكاديمية لندن" width="221" height="46"></a>
+   <div class="rf-nav-r">
+    <a class="rf-site" href="https://londonacademy.ma/" data-i="nav.site">Visit our website</a>
+    <div class="rf-lang" id="rfLang">
+     <button type="button" class="rf-lang-btn" aria-haspopup="menu" aria-expanded="false" id="rfLangBtn"><span id="rfLangCur">EN</span><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+     <div class="rf-lang-menu" role="menu">
+      <button type="button" role="menuitemradio" data-lang="en" aria-checked="true">English <span>EN</span></button>
+      <button type="button" role="menuitemradio" data-lang="fr" aria-checked="false">Français <span>FR</span></button>
+     </div>
+    </div>
+   </div>
+  </div>
+ </header>
+
+ <section class="rf-hero">
+  <div class="rf-hero-in">
+   <span class="rf-eyebrow" data-i="hero.eyebrow">Careers · Teaching positions 2027</span>
+   <h1 data-i="hero.title">Teacher Application Form</h1>
+   <p data-i="hero.intro">Thank you for your interest in teaching at London Academy, a British-curriculum school network with campuses in Casablanca (Bouskoura and Dar Bouazza) and Rabat. Please complete every section and attach your CV and copies of your certificates.</p>
+   <div class="rf-pills">
+    <span class="rf-pill" data-i="hero.p1">Early Years · Primary · Secondary</span>
+    <span class="rf-pill" data-i="hero.p2">Start: January or September 2027</span>
+    <span class="rf-pill" data-i="hero.p3">About 15 minutes</span>
+   </div>
+  </div>
+ </section>
+
+ <main class="rf-wrap">
+  <div class="rf-progress">
+   <nav class="rf-steps" id="rfSteps" aria-label="Form sections"></nav>
+   <div class="rf-bar"><i id="rfBar"></i></div>
+  </div>
+
+  <form class="rf-card rf-rv" id="rfForm" novalidate>
+   <span class="rf-spot" aria-hidden="true"></span>
+   <div class="rf-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+   <div id="rfSecs"></div>
+   <div class="rf-alert" id="rfAlert" role="alert"></div>
+   <div class="rf-actions" id="rfActions">
+    <button type="button" class="rf-btn gho" id="rfPrev" data-i="btn.prev">← Back</button>
+    <span class="rf-saved" id="rfSaved"></span>
+    <button type="button" class="rf-btn pri rf-mag" id="rfNext"><span id="rfNextTxt" data-i="btn.next">Continue →</span><span class="sp"></span></button>
+   </div>
+   <div class="rf-done" id="rfDone" role="status">
+    <div class="rf-check"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#254d23" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
+    <h2 data-i="done.title">Thank you, your application has been received</h2>
+    <p data-i="done.text" style="max-width:560px;margin:12px auto 0">Our HR team will review your application and contact you by email. If you have any question, you can write to admin@elitelac.com.</p>
+    <p style="margin-top:22px"><a class="rf-btn gho" href="https://londonacademy.ma/" data-i="done.back">Back to londonacademy.ma</a></p>
+   </div>
+  </form>
+ </main>
+
+ <footer class="rf-foot">
+  <div class="rf-foot-in">
+   <span>© <span id="rfYear">2026</span> London Academy · Casablanca · Rabat</span>
+   <span><span data-i="foot.q">Questions?</span> <a href="mailto:admin@elitelac.com">admin@elitelac.com</a></span>
+  </div>
+ </footer>
+ <button type="button" class="rf-top" id="rfTop" aria-label="Back to top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+ <div class="rf-cur" id="rfCur" aria-hidden="true"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ====== CONFIGURATION ====== */
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbwYjkp1gGtdbALXiGMALRic1SdC-GlXQU5rMA37WniYuXP5Wb5CKfCh6Hf2cIqQGZ4RAg/exec"; // Google Apps Script web app URL (linked to the recruitment Google Sheet)
+var MAX_FILE_MB = 5, MAX_TOTAL_MB = 15;
+
+/* ====== TRANSLATIONS ====== */
+var T = {
+en:{
+"nav.site":"Visit our website","hero.eyebrow":"Careers · Teaching positions 2027","hero.title":"Teacher Application Form",
+"hero.intro":"Thank you for your interest in teaching at London Academy, a British-curriculum school network with campuses in Casablanca (Bouskoura and Dar Bouazza) and Rabat. Please complete every section and attach your CV and copies of your certificates.",
+"hero.p1":"Early Years · Primary · Secondary","hero.p2":"Start: January or September 2027","hero.p3":"About 15 minutes",
+"btn.prev":"← Back","btn.next":"Continue →","btn.submit":"Submit my application","btn.sending":"Sending…","btn.add":"+ Add a row","btn.remove":"Remove",
+"done.title":"Thank you, your application has been received","done.text":"Our HR team will review your application and contact you by email. If you have any question, you can write to admin@elitelac.com.","done.back":"Back to londonacademy.ma","foot.q":"Questions?",
+"conf":"All information is treated as confidential and used only to assess your application.",
+"err.req":"This field is required.","err.email":"Please enter a valid email address.","err.choose":"Please choose at least one option.","err.words":"Please keep to 150 words or fewer.","err.sig":"Please type your full name exactly as above.","err.file":"Please attach your CV.","err.size":"File too large (max {n} MB each).","err.total":"Attachments are too large in total (max {n} MB).","err.type":"Accepted formats: PDF, Word or image.","err.step":"Please check the highlighted fields.","err.send":"Sorry, your application could not be sent. Please try again in a moment, or email your CV to admin@elitelac.com.","err.cfg":"The form is not connected yet. Please email your CV to admin@elitelac.com.",
+"saved":"Draft saved on this device","words":"{n} / 150 words","drop":"<strong>Click to choose</strong> or drag your file here","drop.many":"<strong>Click to choose</strong> or drag your files here (up to 5)","drop.fmt":"PDF, Word or image · max 5 MB per file",
+"yes":"Yes","no":"No","other":"Other",
+"s1":"Personal details","s2":"Qualifications","s3":"Teaching experience","s4":"Salary and benefits","s5":"Transferable skills","s6":"Marketing, sales & management","s7":"Spouse or partner","s8":"Documents & declaration","sec":"Section {n}",
+"s1.i":"Tell us who you are and when you could join us.",
+"f.fullName":"Full name","f.email":"Email","f.phone":"Phone (with country code)","f.nationality":"Nationality","f.location":"Current city / country",
+"f.phase":"Phase","o.ey":"Early Years (EYFS)","o.pri":"Primary (KS1–KS2)","o.sec":"Secondary (KS3–KS5)",
+"f.position":"Position applied for (subject / key stage)","h.position":"e.g. Year 3 class teacher, KS3–KS4 Maths, IGCSE Biology",
+"f.campus":"Preferred campus","o.bou":"Bouskoura (Casablanca)","o.dar":"Dar Bouazza (Casablanca)","o.rab":"Rabat","o.any":"Any campus",
+"f.availability":"Availability","o.jan":"January 2027","o.sep":"September 2027","o.both":"January or September 2027",
+"f.startDate":"Earliest start date","h.startDate":"Optional – if you know the exact date",
+"f.morocco":"Are you currently employed by a school in Morocco?","h.morocco":"For legal reasons we cannot recruit teachers currently under contract with another school in Morocco.",
+"s2.i":"Tick every qualification you hold, then list your degrees and certificates in full.",
+"f.quals":"Qualifications held","q.pgce":"PGCE (Postgraduate Certificate in Education)","q.bed":"Bachelor of Education (B.Ed)","q.qts":"QTS (Qualified Teacher Status)","q.med":"Master's in Education (M.Ed / MA)","q.deg":"Subject degree (BA / BSc) without teaching qualification","q.oth":"Other teaching certificate (CELTA, iPGCE, state licence, etc.)",
+"t.quals":"Degrees and certificates","c.qual":"Qualification","c.subject":"Subject / specialism","c.inst":"Institution","c.country":"Country","c.year":"Year obtained",
+"s3.i":"Tell us about your teaching career, most recent role first.",
+"f.yearsTotal":"Total years of teaching experience","f.yearsBritish":"Years teaching the British curriculum (EYFS, KS1–KS5)","f.ksSubjects":"Key stages and subjects taught in the British curriculum","f.boards":"Exam boards you have taught (Cambridge, Pearson Edexcel, AQA, OCR)","f.boardsOther":"Other exam boards",
+"t.roles":"Teaching roles (most recent first)","c.school":"School","c.curr":"Curriculum","c.role":"Role / subjects","c.from":"From","c.to":"To","h.to":"Leave empty if current",
+"f.britishExp":"Describe your experience of teaching in a British school or British-curriculum international school","h.britishExp":"Maximum 150 words",
+"s4.i":"Information about your last job helps our HR team prepare a fair offer. It stays confidential.",
+"f.gross":"Monthly gross salary in your last job (state currency)","f.net":"Monthly net salary (state currency)","h.cur":"Please state the currency, e.g. 3 200 GBP","f.contract":"Contract type (local / overseas hire)","o.local":"Local hire","o.over":"Overseas hire","f.expected":"Expected monthly salary (optional)",
+"f.benefits":"Benefits received in your last job","b.house":"Housing or housing allowance","b.flight":"Flights home (annual / start and end of contract)","b.med":"Medical insurance (self / family)","b.tuit":"Tuition for own children","b.trans":"Transport allowance","b.grat":"End-of-contract gratuity or bonus","b.cpd":"Professional development budget","b.oth":"Other",
+"f.benefitsDetails":"Details of benefits (amount, frequency)",
+"s5.i":"What other skills could you share with our students? For example sports coaching, music, drama, coding, robotics, debating, languages, art, Model United Nations or the Duke of Edinburgh award. Tell us how you would use each one in clubs, enrichment or lessons.",
+"t.skills":"Skills","c.skill":"Skill","c.level":"Level / evidence (certificate, years, achievements)","c.use":"How you would use it with our students",
+"f.languages":"Languages spoken","l.en":"English","l.fr":"French","l.ar":"Arabic","f.languagesOther":"Other languages (please specify)",
+"s6.i":"Do you have any marketing, sales or managerial experience? Tick all that apply and describe each one.",
+"f.mgmt":"Experience","m.mkt":"Marketing (campaigns, social media, events, open days, content)","m.sales":"Sales or admissions (enrolment, parent relations, business development)","m.mgmt":"Management (head of department, year leader, team lead, budget responsibility)","m.none":"None",
+"m.mkt.s":"Marketing","m.sales.s":"Sales / admissions","m.mgmt.s":"Management","c.roleOrg":"Role and organisation","c.years":"Years","c.resp":"Main responsibilities and results",
+"s7.i":"We like to plan ahead for families relocating to Morocco.",
+"f.partner":"Do you have a spouse or partner?","f.partnerMove":"Will your spouse or partner move to Morocco with you?","o.undecided":"Not yet decided",
+"f.partnerWork":"Would your spouse or partner like to work?","pw.teach":"Yes, as a teacher","pw.other":"Yes, in another role (administration, admissions, marketing, finance, IT, teaching assistant, other)","pw.no":"No, not seeking work",
+"f.pName":"Spouse / partner full name","f.pNat":"Nationality","f.pQual":"Qualifications (e.g. PGCE, B.Ed, other degrees)","f.pExp":"Years of experience and main field","f.pTeach":"If teaching: subjects and key stages","f.pRole":"If another role: type of job sought",
+"n.partner":"A separate application and CV will be requested from your spouse or partner for any position.",
+"s8.i":"Attach your documents and confirm your application.",
+"f.cv":"Your CV","f.certs":"Copies of your certificates (optional)","f.source":"How did you hear about this position?","src.li":"LinkedIn","src.tes":"Tes","src.web":"London Academy website","src.ref":"Recommendation from someone","src.oth":"Other",
+"decl.t":"Declaration","decl":"I confirm that the information in this form is true and complete. I understand that false information may lead to my application being rejected or my employment being ended. I consent to London Academy checking my references and qualifications.","f.consent":"I agree with the declaration above","f.signature":"Signature – type your full name","f.date":"Date"
+},
+fr:{
+"nav.site":"Visiter notre site","hero.eyebrow":"Carrières · Postes d'enseignants 2027","hero.title":"Formulaire de candidature enseignant",
+"hero.intro":"Merci de votre intérêt pour London Academy, un réseau d'écoles au curriculum britannique avec des campus à Casablanca (Bouskoura et Dar Bouazza) et à Rabat. Merci de remplir chaque section et de joindre votre CV ainsi que la copie de vos diplômes.",
+"hero.p1":"Maternelle · Primaire · Secondaire","hero.p2":"Prise de poste : janvier ou septembre 2027","hero.p3":"Environ 15 minutes",
+"btn.prev":"← Retour","btn.next":"Continuer →","btn.submit":"Envoyer ma candidature","btn.sending":"Envoi en cours…","btn.add":"+ Ajouter une ligne","btn.remove":"Supprimer",
+"done.title":"Merci, votre candidature a bien été reçue","done.text":"Notre équipe RH va étudier votre candidature et vous contactera par e-mail. Pour toute question, écrivez à admin@elitelac.com.","done.back":"Retour sur londonacademy.ma","foot.q":"Des questions ?",
+"conf":"Toutes les informations sont traitées de manière confidentielle et utilisées uniquement pour étudier votre candidature.",
+"err.req":"Ce champ est obligatoire.","err.email":"Merci d'indiquer une adresse e-mail valide.","err.choose":"Merci de choisir au moins une option.","err.words":"Merci de ne pas dépasser 150 mots.","err.sig":"Merci de taper votre nom complet exactement comme ci-dessus.","err.file":"Merci de joindre votre CV.","err.size":"Fichier trop volumineux (max {n} Mo par fichier).","err.total":"Les pièces jointes sont trop volumineuses au total (max {n} Mo).","err.type":"Formats acceptés : PDF, Word ou image.","err.step":"Merci de vérifier les champs signalés.","err.send":"Désolé, votre candidature n'a pas pu être envoyée. Réessayez dans un instant ou envoyez votre CV à admin@elitelac.com.","err.cfg":"Le formulaire n'est pas encore connecté. Merci d'envoyer votre CV à admin@elitelac.com.",
+"saved":"Brouillon enregistré sur cet appareil","words":"{n} / 150 mots","drop":"<strong>Cliquez pour choisir</strong> ou glissez votre fichier ici","drop.many":"<strong>Cliquez pour choisir</strong> ou glissez vos fichiers ici (5 maximum)","drop.fmt":"PDF, Word ou image · 5 Mo max par fichier",
+"yes":"Oui","no":"Non","other":"Autre",
+"s1":"Informations personnelles","s2":"Diplômes","s3":"Expérience d'enseignement","s4":"Salaire et avantages","s5":"Compétences transférables","s6":"Marketing, vente et management","s7":"Conjoint ou partenaire","s8":"Documents et déclaration","sec":"Section {n}",
+"s1.i":"Présentez-vous et indiquez-nous quand vous pourriez nous rejoindre.",
+"f.fullName":"Nom complet","f.email":"E-mail","f.phone":"Téléphone (avec indicatif)","f.nationality":"Nationalité","f.location":"Ville / pays actuels",
+"f.phase":"Cycle","o.ey":"Maternelle (EYFS)","o.pri":"Primaire (KS1–KS2)","o.sec":"Secondaire (KS3–KS5)",
+"f.position":"Poste souhaité (matière / key stage)","h.position":"ex. enseignant de Year 3, Maths KS3–KS4, Biologie IGCSE",
+"f.campus":"Campus souhaité","o.bou":"Bouskoura (Casablanca)","o.dar":"Dar Bouazza (Casablanca)","o.rab":"Rabat","o.any":"Peu importe",
+"f.availability":"Disponibilité","o.jan":"Janvier 2027","o.sep":"Septembre 2027","o.both":"Janvier ou septembre 2027",
+"f.startDate":"Date de début au plus tôt","h.startDate":"Facultatif – si vous connaissez la date exacte",
+"f.morocco":"Êtes-vous actuellement employé(e) par une école au Maroc ?","h.morocco":"Pour des raisons juridiques, nous ne pouvons pas recruter d'enseignants actuellement sous contrat avec une autre école au Maroc.",
+"s2.i":"Cochez tous les diplômes que vous possédez, puis listez vos diplômes et certificats en détail.",
+"f.quals":"Diplômes obtenus","q.pgce":"PGCE (Postgraduate Certificate in Education)","q.bed":"Bachelor of Education (B.Ed)","q.qts":"QTS (Qualified Teacher Status)","q.med":"Master en éducation (M.Ed / MA)","q.deg":"Licence disciplinaire (BA / BSc) sans diplôme d'enseignement","q.oth":"Autre certificat d'enseignement (CELTA, iPGCE, licence d'État, etc.)",
+"t.quals":"Diplômes et certificats","c.qual":"Diplôme","c.subject":"Matière / spécialité","c.inst":"Établissement","c.country":"Pays","c.year":"Année d'obtention",
+"s3.i":"Parlez-nous de votre parcours d'enseignant, en commençant par le poste le plus récent.",
+"f.yearsTotal":"Nombre total d'années d'enseignement","f.yearsBritish":"Années d'enseignement du curriculum britannique (EYFS, KS1–KS5)","f.ksSubjects":"Key stages et matières enseignées dans le curriculum britannique","f.boards":"Organismes d'examen avec lesquels vous avez enseigné (Cambridge, Pearson Edexcel, AQA, OCR)","f.boardsOther":"Autres organismes d'examen",
+"t.roles":"Postes d'enseignant (le plus récent en premier)","c.school":"École","c.curr":"Curriculum","c.role":"Poste / matières","c.from":"Du","c.to":"Au","h.to":"Laisser vide si poste actuel",
+"f.britishExp":"Décrivez votre expérience d'enseignement dans une école britannique ou une école internationale au curriculum britannique","h.britishExp":"150 mots maximum",
+"s4.i":"Les informations sur votre dernier poste aident notre équipe RH à préparer une offre juste. Elles restent confidentielles.",
+"f.gross":"Salaire mensuel brut dans votre dernier poste (préciser la devise)","f.net":"Salaire mensuel net (préciser la devise)","h.cur":"Merci d'indiquer la devise, ex. 3 200 GBP","f.contract":"Type de contrat","o.local":"Recrutement local","o.over":"Recrutement à l'étranger (expatrié)","f.expected":"Salaire mensuel souhaité (facultatif)",
+"f.benefits":"Avantages dans votre dernier poste","b.house":"Logement ou indemnité de logement","b.flight":"Billets d'avion (annuels / début et fin de contrat)","b.med":"Assurance maladie (vous / famille)","b.tuit":"Scolarité de vos enfants","b.trans":"Indemnité de transport","b.grat":"Prime de fin de contrat ou bonus","b.cpd":"Budget de formation continue","b.oth":"Autre",
+"f.benefitsDetails":"Détails des avantages (montant, fréquence)",
+"s5.i":"Quelles autres compétences pourriez-vous partager avec nos élèves ? Par exemple : sport, musique, théâtre, programmation, robotique, débat, langues, arts, Model United Nations ou Duke of Edinburgh award. Dites-nous comment vous les utiliseriez en clubs, activités ou en classe.",
+"t.skills":"Compétences","c.skill":"Compétence","c.level":"Niveau / preuves (certificat, années, réalisations)","c.use":"Comment vous l'utiliseriez avec nos élèves",
+"f.languages":"Langues parlées","l.en":"Anglais","l.fr":"Français","l.ar":"Arabe","f.languagesOther":"Autres langues (préciser)",
+"s6.i":"Avez-vous une expérience en marketing, vente ou management ? Cochez tout ce qui s'applique et décrivez chaque expérience.",
+"f.mgmt":"Expérience","m.mkt":"Marketing (campagnes, réseaux sociaux, événements, portes ouvertes, contenus)","m.sales":"Vente ou admissions (inscriptions, relations parents, développement)","m.mgmt":"Management (responsable de département, de niveau, d'équipe, gestion de budget)","m.none":"Aucune",
+"m.mkt.s":"Marketing","m.sales.s":"Vente / admissions","m.mgmt.s":"Management","c.roleOrg":"Poste et organisation","c.years":"Années","c.resp":"Principales responsabilités et résultats",
+"s7.i":"Nous aimons anticiper l'installation des familles au Maroc.",
+"f.partner":"Avez-vous un conjoint ou une conjointe ?","f.partnerMove":"Votre conjoint(e) viendra-t-il/elle au Maroc avec vous ?","o.undecided":"Pas encore décidé",
+"f.partnerWork":"Votre conjoint(e) souhaite-t-il/elle travailler ?","pw.teach":"Oui, comme enseignant(e)","pw.other":"Oui, dans un autre poste (administration, admissions, marketing, finance, informatique, assistant(e) d'enseignement, autre)","pw.no":"Non, ne cherche pas d'emploi",
+"f.pName":"Nom complet du conjoint / de la conjointe","f.pNat":"Nationalité","f.pQual":"Diplômes (ex. PGCE, B.Ed, autres diplômes)","f.pExp":"Années d'expérience et domaine principal","f.pTeach":"Si enseignant(e) : matières et key stages","f.pRole":"Si autre poste : type d'emploi recherché",
+"n.partner":"Une candidature et un CV distincts seront demandés à votre conjoint(e) pour tout poste.",
+"s8.i":"Joignez vos documents et confirmez votre candidature.",
+"f.cv":"Votre CV","f.certs":"Copie de vos diplômes (facultatif)","f.source":"Comment avez-vous connu ce poste ?","src.li":"LinkedIn","src.tes":"Tes","src.web":"Site de London Academy","src.ref":"Recommandation","src.oth":"Autre",
+"decl.t":"Déclaration","decl":"Je confirme que les informations de ce formulaire sont exactes et complètes. Je comprends que de fausses informations peuvent entraîner le rejet de ma candidature ou la fin de mon contrat. J'autorise London Academy à vérifier mes références et mes diplômes.","f.consent":"J'accepte la déclaration ci-dessus","f.signature":"Signature – tapez votre nom complet","f.date":"Date"
+}};
+
+/* ====== FORM SCHEMA ====== */
+var YN=[["yes","yes"],["no","no"]];
+var S=[
+{id:"s1",intro:"s1.i",note:"conf",fields:[
+ {k:"fullName",t:"text",req:1,ac:"name"},{k:"email",t:"email",req:1,ac:"email"},
+ {k:"phone",t:"tel",req:1,ac:"tel"},{k:"nationality",t:"text",req:1,ac:"country-name"},
+ {k:"location",t:"text",req:1,full:1},
+ {k:"position",t:"text",req:1,full:1,h:"h.position"},
+ {k:"campus",t:"check",req:1,full:1,o:[["bou","o.bou"],["dar","o.dar"],["rab","o.rab"],["any","o.any"]]},
+ {k:"availability",t:"radio",req:1,full:1,o:[["jan","o.jan"],["sep","o.sep"]]},
+ {k:"startDate",t:"date"}
+]},
+{id:"s2",intro:"s2.i",fields:[
+ {k:"quals",t:"check",req:1,full:1,col:1,o:[["pgce","q.pgce"],["bed","q.bed"],["qts","q.qts"],["med","q.med"],["deg","q.deg"],["oth","q.oth"]]},
+ {k:"qualsTable",t:"rep",title:"t.quals",cols:5,min:1,c:[{k:"qual",l:"c.qual",req:1},{k:"subject",l:"c.subject"},{k:"inst",l:"c.inst"},{k:"country",l:"c.country"},{k:"year",l:"c.year",t:"number"}]}
+]},
+{id:"s3",intro:"s3.i",fields:[
+ {k:"yearsTotal",t:"number",req:1},{k:"yearsBritish",t:"number",req:1},
+ {k:"ksSubjects",t:"textarea",req:1,full:1,small:1},
+ {k:"boards",t:"text",full:1},
+ {k:"rolesTable",t:"rep",title:"t.roles",cols:3,min:1,c:[{k:"school",l:"c.school",req:1},{k:"country",l:"c.country",req:1},{k:"curr",l:"c.curr"},{k:"role",l:"c.role",req:1},{k:"from",l:"c.from",t:"month"},{k:"to",l:"c.to",t:"month",h:"h.to"}]},
+ {k:"britishExp",t:"textarea",req:1,full:1,words:150,h:"h.britishExp"}
+]},
+{id:"s4",intro:"s4.i",fields:[
+ {k:"gross",t:"text",req:1},{k:"net",t:"text",req:1},
+ {k:"contract",t:"radio",req:1,o:[["local","o.local"],["over","o.over"]]},
+ {k:"benefits",t:"check",full:1,col:1,o:[["house","b.house"],["flight","b.flight"],["med","b.med"],["tuit","b.tuit"],["trans","b.trans"],["grat","b.grat"],["cpd","b.cpd"],["oth","b.oth"]]},
+ {k:"benefitsDetails",t:"textarea",full:1}
+]},
+{id:"s5",intro:"s5.i",fields:[
+ {k:"skillsTable",t:"rep",title:"t.skills",cols:3,min:1,c:[{k:"skill",l:"c.skill"},{k:"level",l:"c.level"},{k:"use",l:"c.use"}]},
+ {k:"languages",t:"check",req:1,full:1,o:[["en","l.en"],["fr","l.fr"],["ar","l.ar"],["oth","other"]]},
+ {k:"languagesOther",t:"text",full:1,show:["languages","oth"]}
+]},
+{id:"s6",intro:"s6.i",fields:[
+ {k:"mgmt",t:"check",req:1,full:1,col:1,o:[["mkt","m.mkt"],["sales","m.sales"],["mgmt","m.mgmt"],["none","m.none"]]},
+ {k:"mgmtMkt",t:"group",title:"m.mkt.s",show:["mgmt","mkt"],c:[{k:"role",l:"c.roleOrg"},{k:"years",l:"c.years",t:"number"},{k:"resp",l:"c.resp"}]},
+ {k:"mgmtSales",t:"group",title:"m.sales.s",show:["mgmt","sales"],c:[{k:"role",l:"c.roleOrg"},{k:"years",l:"c.years",t:"number"},{k:"resp",l:"c.resp"}]},
+ {k:"mgmtMgmt",t:"group",title:"m.mgmt.s",show:["mgmt","mgmt"],c:[{k:"role",l:"c.roleOrg"},{k:"years",l:"c.years",t:"number"},{k:"resp",l:"c.resp"}]}
+]},
+{id:"s7",intro:"s7.i",fields:[
+ {k:"partner",t:"radio",req:1,full:1,o:YN},
+ {k:"partnerMove",t:"radio",req:1,full:1,show:["partner","yes"],o:[["yes","yes"],["no","no"],["undecided","o.undecided"]]},
+ {k:"partnerWork",t:"check",req:1,full:1,col:1,show:["partner","yes"],o:[["teach","pw.teach"],["other","pw.other"],["no","pw.no"]]},
+ {k:"pName",t:"text",show:["partner","yes"]},{k:"pNat",t:"text",show:["partner","yes"]},
+ {k:"pQual",t:"text",show:["partner","yes"]},{k:"pExp",t:"text",show:["partner","yes"]},
+ {k:"pTeach",t:"text",show:["partnerWork","teach"]},{k:"pRole",t:"text",show:["partnerWork","other"]},
+ {k:"partnerNote",t:"note",note:"n.partner",show:["partner","yes"]}
+]},
+{id:"s8",intro:"s8.i",fields:[
+ {k:"cv",t:"file",req:1,full:1},
+ {k:"certs",t:"file",multi:1,full:1},
+ {k:"declT",t:"note",note:"decl",title:"decl.t"},
+ {k:"signature",t:"text",req:1,sig:1},{k:"date",t:"date",ro:1}
+]}
+];
+
+/* ====== STATE ====== */
+var lang="en", cur=0, files={cv:[],certs:[]}, DKEY="la-rf-draft-v1";
+var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+function t(k){var v=(T[lang]&&T[lang][k]);if(v==null)v=T.en[k];return v==null?k:v}
+function tx(k,o){return String(o.l&&!T.en[o.l]&&!T.fr[o.l]?o.l:t(k))}
+function el(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var a in attrs){if(a==="class")e.className=attrs[a];else e.setAttribute(a,attrs[a])}if(html!=null)e.innerHTML=html;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ====== RENDER ====== */
+function label(f,id){return el("label",{"for":id},'<span data-i="f.'+f.k+'">'+esc(t("f."+f.k))+"</span>")}
+function optLabel(o){return T.en[o[1]]!=null?t(o[1]):o[1]}
+function renderField(f){
+ var id="rf_"+f.k, w;
+ if(f.t==="rep")return renderRep(f);
+ if(f.t==="group")return renderGroup(f);
+ if(f.t==="note"){w=el("div",{"class":"rf-f full","data-k":f.k});if(f.title)w.appendChild(el("h3",{"data-i":f.title,style:"font-size:17px;font-weight:500"},esc(t(f.title))));w.appendChild(el("div",{"class":"rf-note","data-i":f.note},esc(t(f.note))));return w}
+ w=el("div",{"class":"rf-f"+(f.full?" full":""),"data-k":f.k});
+ if(f.t==="radio"||f.t==="check"){
+  var lb=el("div",{"class":"rf-lbl",id:id+"_l"});if(f.nolabel)lb.className="rf-hp";lb.innerHTML='<span data-i="f.'+f.k+'">'+esc(t("f."+f.k))+"</span>"+(f.req?'<span class="rf-req">*</span>':"");w.appendChild(lb);
+  if(f.h)w.appendChild(el("div",{"class":"rf-hint","data-i":f.h},esc(t(f.h))));
+  var g=el("div",{"class":"rf-opts"+(f.col?" col":""),role:f.t==="radio"?"radiogroup":"group","aria-labelledby":id+"_l"});
+  f.o.forEach(function(o){var oid=id+"_"+o[0];var L=el("label",{"class":"rf-opt","for":oid});var i=el("input",{type:f.t==="radio"?"radio":"checkbox",name:f.k,value:o[0],id:oid});L.appendChild(i);L.appendChild(el("span",{"class":"bx"}));L.appendChild(el("span",T.en[o[1]]!=null?{"data-i":o[1]}:null,esc(optLabel(o))));g.appendChild(L)});
+  w.appendChild(g);
+ }else if(f.t==="file"){return renderFile(f,w)}
+ else{
+  var l=label(f,id);if(f.req)l.innerHTML+='<span class="rf-req">*</span>';w.appendChild(l);
+  if(f.h)w.appendChild(el("div",{"class":"rf-hint","data-i":f.h},esc(t(f.h))));
+  var inp;
+  if(f.t==="textarea"){inp=el("textarea",{id:id,name:f.k,rows:f.small?3:5});if(f.small)inp.style.minHeight="80px"}
+  else if(f.t==="select"){inp=el("select",{id:id,name:f.k});f.o.forEach(function(o){var op=el("option",{value:o[0]});if(o[1]){op.setAttribute("data-i",o[1]);op.textContent=t(o[1])}else op.textContent="—";inp.appendChild(op)})}
+  else if(f.t==="file"){return renderFile(f,w)}
+  else{inp=el("input",{id:id,name:f.k,type:f.t});if(f.ac)inp.setAttribute("autocomplete",f.ac);if(f.t==="number"){inp.min="0";inp.max="60";inp.step="1";inp.inputMode="numeric"}if(f.ro){inp.readOnly=true}}
+  w.appendChild(inp);
+  if(f.words){var wc=el("div",{"class":"rf-wc",id:id+"_wc"});w.appendChild(wc);inp.addEventListener("input",function(){countWords(inp,wc,f.words)})}
+ }
+ w.appendChild(el("div",{"class":"rf-err",id:id+"_e"}));
+ return w;
+}
+function renderRep(f){
+ var w=el("div",{"class":"rf-rep","data-k":f.k,"data-rep":"1"});
+ var h=el("h3",{"data-i":f.title,style:"font-size:17px;font-weight:500"},esc(t(f.title)));w.appendChild(h);
+ var list=el("div",{"class":"rf-rep-list",style:"display:flex;flex-direction:column;gap:16px;margin-top:6px"});w.appendChild(list);
+ var add=el("button",{type:"button","class":"rf-add","data-i":"btn.add"},esc(t("btn.add")));
+ add.addEventListener("click",function(){addRow(f,list);saveDraft()});w.appendChild(add);
+ for(var i=0;i<(f.min||1);i++)addRow(f,list);
+ return w;
+}
+function addRow(f,list,vals){
+ if(list.children.length>=12)return;
+ var r=el("div",{"class":"rf-row",style:"--cols:"+(f.cols||3)});
+ r.appendChild(el("span",{"class":"rf-row-n"},String(list.children.length+1)));
+ f.c.forEach(function(c){var id="rf_"+f.k+"_"+c.k+"_"+Math.random().toString(36).slice(2,7);var w=el("div",{"class":"rf-f","data-c":c.k});var l=el("label",{"for":id},'<span data-i="'+c.l+'">'+esc(t(c.l))+"</span>");if(c.req)l.innerHTML+='<span class="rf-req">*</span>';w.appendChild(l);var i=el("input",{id:id,type:c.t||"text","data-c":c.k});if(c.t==="number"){i.min="1950";i.max="2035";if(c.k==="years"){i.min="0";i.max="60"}}if(vals&&vals[c.k])i.value=vals[c.k];w.appendChild(i);if(c.h)w.appendChild(el("div",{"class":"rf-hint","data-i":c.h},esc(t(c.h))));w.appendChild(el("div",{"class":"rf-err"}));r.appendChild(w)});
+ var d=el("button",{type:"button","class":"rf-del","aria-label":t("btn.remove")},"×");
+ d.addEventListener("click",function(){if(list.children.length>(f.min||1)){r.remove();$$(".rf-row-n",list).forEach(function(n,i){n.textContent=i+1});saveDraft()}else{$$("input",r).forEach(function(i){i.value=""});saveDraft()}});
+ r.appendChild(d);list.appendChild(r);
+}
+function renderGroup(f){
+ var w=el("div",{"class":"rf-sub","data-k":f.k,"data-group":"1"});
+ w.appendChild(el("h3",{"data-i":f.title},esc(t(f.title))));
+ var r=el("div",{"class":"rf-row",style:"--cols:3;margin-top:10px"});
+ f.c.forEach(function(c){var id="rf_"+f.k+"_"+c.k;var x=el("div",{"class":"rf-f","data-c":c.k});x.appendChild(el("label",{"for":id,"data-i":c.l},esc(t(c.l))));x.appendChild(el("input",{id:id,type:c.t||"text","data-c":c.k,min:"0",max:"60"}));r.appendChild(x)});
+ w.appendChild(r);return w;
+}
+function renderFile(f,w){
+ var id="rf_"+f.k;
+ var l=el("div",{"class":"rf-lbl"});l.innerHTML='<span data-i="f.'+f.k+'">'+esc(t("f."+f.k))+"</span>"+(f.req?'<span class="rf-req">*</span>':"");w.appendChild(l);
+ var d=el("div",{"class":"rf-drop"});var i=el("input",{type:"file",id:id,accept:".pdf,.doc,.docx,.jpg,.jpeg,.png","aria-label":t("f."+f.k)});if(f.multi)i.multiple=true;
+ d.appendChild(i);d.appendChild(el("div",{"data-i":f.multi?"drop.many":"drop"},t(f.multi?"drop.many":"drop")));d.appendChild(el("div",{"class":"rf-hint","data-i":"drop.fmt",style:"margin-top:4px"},esc(t("drop.fmt"))));
+ ["dragenter","dragover"].forEach(function(ev){d.addEventListener(ev,function(){d.classList.add("drag")})});["dragleave","drop"].forEach(function(ev){d.addEventListener(ev,function(){d.classList.remove("drag")})});
+ var list=el("div",{"class":"rf-files",id:id+"_list"});
+ i.addEventListener("change",function(){var arr=Array.prototype.slice.call(i.files||[]);var errEl=$("#"+id+"_e");errEl.textContent="";w.classList.remove("has-err");
+  var ok=[];arr.forEach(function(fl){if(!/\.(pdf|docx?|jpe?g|png)$/i.test(fl.name)){showErr(w,errEl,t("err.type"));return}if(fl.size>MAX_FILE_MB*1048576){showErr(w,errEl,t("err.size").replace("{n}",MAX_FILE_MB));return}ok.push(fl)});
+  files[f.k]=f.multi?files[f.k].concat(ok).slice(0,5):ok.slice(0,1);i.value="";drawFiles(f.k,list)});
+ w.appendChild(d);w.appendChild(list);w.appendChild(el("div",{"class":"rf-err",id:id+"_e"}));return w;
+}
+function drawFiles(k,list){list.innerHTML="";files[k].forEach(function(fl,ix){var r=el("div",{"class":"rf-file"});r.appendChild(el("span",null,"📎 "+esc(fl.name)+" <span style='color:#8a8c8e'>("+(fl.size/1048576).toFixed(1)+" MB)</span>"));var b=el("button",{type:"button","aria-label":t("btn.remove")},"×");b.addEventListener("click",function(){files[k].splice(ix,1);drawFiles(k,list)});r.appendChild(b);list.appendChild(r)})}
+function showErr(w,e,m){w.classList.add("has-err");e.textContent=m}
+function countWords(inp,wc,max){var n=(inp.value.trim().match(/\S+/g)||[]).length;wc.textContent=t("words").replace("{n}",n);wc.classList.toggle("over",n>max);return n}
+
+function build(){
+ var box=$("#rfSecs"),steps=$("#rfSteps");box.innerHTML="";steps.innerHTML="";
+ S.forEach(function(s,ix){
+  var sec=el("section",{"class":"rf-sec","data-s":ix,id:"rf-"+s.id,"aria-labelledby":"rf-h-"+s.id});
+  var h=el("div",{"class":"rf-sec-h"});var hh=el("div");hh.appendChild(el("div",{"class":"rf-sec-n","data-isec":ix+1},esc(t("sec").replace("{n}",ix+1))));hh.appendChild(el("h2",{id:"rf-h-"+s.id,"data-i":s.id},esc(t(s.id))));h.appendChild(hh);sec.appendChild(h);
+  sec.appendChild(el("p",{"class":"rf-sec-intro","data-i":s.intro},esc(t(s.intro))));
+  var g=el("div",{"class":"rf-grid"});s.fields.forEach(function(f){g.appendChild(renderField(f))});
+  if(s.note)g.appendChild(el("div",{"class":"rf-f full"},'<div class="rf-hint" data-i="'+s.note+'">🔒 '+esc(t(s.note))+"</div>"));
+  sec.appendChild(g);box.appendChild(sec);
+  var b=el("button",{type:"button","class":"rf-step","data-go":ix});b.innerHTML="<b>"+(ix+1)+'</b><span data-i="'+s.id+'">'+esc(t(s.id))+"</span>";b.addEventListener("click",function(){go(ix,ix>cur)});steps.appendChild(b);
+ });
+ var today=new Date();var d=$("#rf_date");d.value=today.toISOString().slice(0,10);
+ $("#rfYear").textContent=today.getFullYear();
+}
+
+/* ====== CONDITIONS ====== */
+function checked(k,v){return $$('input[name="'+k+'"]:checked').some(function(i){return i.value===v})}
+function applyShow(){
+ S.forEach(function(s){s.fields.forEach(function(f){if(!f.show)return;var w=$('[data-k="'+f.k+'"]');var on=checked(f.show[0],f.show[1]);w.style.display=on?"":"none";w.dataset.hidden=on?"":"1"})});
+ var none=$('input[name="mgmt"][value="none"]');if(none&&none.checked){$$('input[name="mgmt"]').forEach(function(i){if(i!==none)i.checked=false})}
+}
+
+/* ====== VALIDATION ====== */
+function val(k){var e=$('[name="'+k+'"]');if(!e)return"";if(e.type==="radio"||e.type==="checkbox")return $$('input[name="'+k+'"]:checked').map(function(i){return i.value});return e.value.trim()}
+function validate(ix){
+ var ok=true,first=null;
+ S[ix].fields.forEach(function(f){
+  var w=$('[data-k="'+f.k+'"]');if(!w||w.dataset.hidden)return;
+  if(f.t==="rep"){$$(".rf-row",w).forEach(function(r,ri){f.c.forEach(function(c){if(!c.req)return;var cw=$('[data-c="'+c.k+'"]',r);var i=$("input",cw);var e=$(".rf-err",cw);var bad=!i.value.trim()&&(ri===0||$$("input",r).some(function(x){return x.value.trim()}));cw.classList.toggle("has-err",bad);e.textContent=bad?t("err.req"):"";if(bad){ok=false;first=first||i}})});return}
+  if(f.t==="group"||f.t==="note")return;
+  var e=$("#rf_"+f.k+"_e"),msg="";
+  if(f.t==="file"){if(f.req&&!files[f.k].length)msg=t("err.file")}
+  else{var v=val(f.k);
+   if(f.req&&(Array.isArray(v)?!v.length:!v))msg=(f.t==="check"||f.t==="radio")?t("err.choose"):t("err.req");
+   else if(f.t==="email"&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))msg=t("err.email");
+   else if(f.words&&countWords($("#rf_"+f.k),$("#rf_"+f.k+"_wc"),f.words)>f.words)msg=t("err.words");
+   else if(f.sig&&v&&norm(v)!==norm(val("fullName")))msg=t("err.sig");
+  }
+  w.classList.toggle("has-err",!!msg);if(e)e.textContent=msg;
+  if(msg&&!first)first=w.querySelector("input,select,textarea")||w;
+  if(msg)ok=false;
+ });
+ if(ix===S.length-1){var tot=files.cv.concat(files.certs).reduce(function(a,f){return a+f.size},0);if(tot>MAX_TOTAL_MB*1048576){ok=false;alertMsg(t("err.total").replace("{n}",MAX_TOTAL_MB))}}
+ if(!ok){alertMsg(t("err.step"));if(first){first.focus({preventScroll:true});first.scrollIntoView({behavior:"smooth",block:"center"})}}else alertMsg("");
+ return ok;
+}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/g,"")}
+function alertMsg(m){var a=$("#rfAlert");a.textContent=m;a.classList.toggle("show",!!m)}
+
+/* ====== NAVIGATION ====== */
+var maxDone=-1;
+function go(ix,check){
+ if(check){for(var i=cur;i<ix;i++){if(!validate(i)){show(i);return}}}
+ show(ix);
+}
+function show(ix){
+ cur=ix;$$(".rf-sec").forEach(function(s,i){s.classList.toggle("is-on",i===ix)});
+ maxDone=Math.max(maxDone,ix-1);
+ $$(".rf-step").forEach(function(b,i){b.classList.toggle("is-on",i===ix);b.classList.toggle("is-done",i<=maxDone&&i!==ix);if(i===ix)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+ var on=$(".rf-step.is-on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+ $("#rfBar").style.width=((ix+1)/S.length*100)+"%";
+ $("#rfPrev").style.visibility=ix===0?"hidden":"visible";
+ var last=ix===S.length-1;var nt=$("#rfNextTxt");nt.setAttribute("data-i",last?"btn.submit":"btn.next");nt.textContent=t(last?"btn.submit":"btn.next");
+ alertMsg("");
+ var top=$("#rfForm").getBoundingClientRect().top+window.pageYOffset-150;if(window.pageYOffset>top)window.scrollTo({top:top,behavior:"smooth"});
+}
+
+/* ====== COLLECT ====== */
+function enLabel(k){return T.en[k]||k}
+function optEn(f,vals){return vals.map(function(v){var o=f.o.filter(function(x){return x[0]===v})[0];return o?(T.en[o[1]]!=null?T.en[o[1]]:o[1]):v}).join(", ")}
+function collect(){
+ var details=[],sum={};
+ S.forEach(function(s){var sn=T.en[s.id];
+  s.fields.forEach(function(f){
+   var w=$('[data-k="'+f.k+'"]');if(!w||w.dataset.hidden||f.t==="note"||f.t==="file")return;
+   if(f.t==="rep"){var rows=$$(".rf-row",w).map(function(r){var o={};f.c.forEach(function(c){o[c.k]=$('input[data-c="'+c.k+'"]',r).value.trim()});return o}).filter(function(o){return Object.keys(o).some(function(k){return o[k]})});
+    details.push({s:sn,q:T.en[f.title],table:{head:f.c.map(function(c){return T.en[c.l]}),rows:rows.map(function(o){return f.c.map(function(c){return o[c.k]})})}});sum[f.k]=rows;return}
+   if(f.t==="group"){var o={};f.c.forEach(function(c){o[T.en[c.l]]=$('input[data-c="'+c.k+'"]',w).value.trim()});details.push({s:sn,q:T.en[f.title],a:Object.keys(o).map(function(k){return o[k]?k+": "+o[k]:""}).filter(Boolean).join(" | ")});return}
+   var v=val(f.k),a;
+   if(f.t==="radio"||f.t==="check"||f.t==="select")a=optEn(f,Array.isArray(v)?v:(v?[v]:[]));else a=v;
+   sum[f.k]=a;details.push({s:sn,q:enLabel("f."+f.k),a:a});
+  })});
+ return {sum:sum,details:details};
+}
+function readFile(fl){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res({name:fl.name,type:fl.type||"application/octet-stream",data:String(r.result).split(",")[1]})};r.onerror=rej;r.readAsDataURL(fl)})}
+
+/* ====== SUBMIT ====== */
+function submit(){
+ for(var i=0;i<S.length;i++){if(!validate(i)){show(i);validate(i);return}}
+ if(!/^https:\/\/script\.google\.com\//.test(ENDPOINT)){alertMsg(t("err.cfg"));return}
+ var btn=$("#rfNext");btn.disabled=true;btn.classList.add("busy");$("#rfNextTxt").textContent=t("btn.sending");
+ var c=collect();
+ Promise.all(files.cv.map(readFile)).then(function(cv){return Promise.all(files.certs.map(readFile)).then(function(ce){return{cv:cv,ce:ce}})}).then(function(fs){
+  var payload={v:1,lang:lang,hp:$('input[name="website"]').value,sum:c.sum,details:c.details,cv:fs.cv,certs:fs.ce,ua:navigator.userAgent.slice(0,180),page:location.href.slice(0,200)};
+  return fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),redirect:"follow"});
+ }).then(function(r){return r.json()}).then(function(j){
+  if(!j||!j.ok)throw new Error((j&&j.error)||"error");
+  try{localStorage.removeItem(DKEY)}catch(e){}
+  $("#rfSecs").style.display="none";$("#rfActions").style.display="none";alertMsg("");$(".rf-progress").style.display="none";
+  $("#rfDone").classList.add("show");window.scrollTo({top:0,behavior:"smooth"});
+ }).catch(function(){alertMsg(t("err.send"))}).then(function(){btn.disabled=false;btn.classList.remove("busy");if($("#rfNextTxt").textContent===t("btn.sending"))$("#rfNextTxt").textContent=t("btn.submit")});
+}
+
+/* ====== DRAFT (this device only) ====== */
+var saveT;
+function saveDraft(){clearTimeout(saveT);saveT=setTimeout(function(){try{var d={lang:lang,f:{},r:{}};$$("#rfSecs input,#rfSecs select,#rfSecs textarea").forEach(function(i){if(i.type==="file"||!i.name)return;if(i.type==="radio"||i.type==="checkbox"){if(i.checked)(d.f[i.name]=d.f[i.name]||[]).push(i.value)}else d.f[i.name]=i.value});
+ $$("[data-group]").forEach(function(g){$$("input",g).forEach(function(i){d.f[i.id]=i.value})});
+ $$("[data-rep]").forEach(function(w){d.r[w.dataset.k]=$$(".rf-row",w).map(function(r){var o={};$$("input",r).forEach(function(i){o[i.dataset.c]=i.value});return o})});
+ localStorage.setItem(DKEY,JSON.stringify(d));$("#rfSaved").textContent="✓ "+t("saved")}catch(e){}},500)}
+function loadDraft(){try{var d=JSON.parse(localStorage.getItem(DKEY)||"null");if(!d)return;
+ Object.keys(d.f).forEach(function(k){var v=d.f[k];var byId=document.getElementById(k);if(byId&&byId.closest("[data-group]")){byId.value=v;return}$$('[name="'+k+'"]').forEach(function(i){if(i.type==="radio"||i.type==="checkbox")i.checked=Array.isArray(v)&&v.indexOf(i.value)>-1;else if(k!=="date")i.value=v})});
+ Object.keys(d.r||{}).forEach(function(k){var f=null;S.forEach(function(s){s.fields.forEach(function(x){if(x.k===k)f=x})});var w=$('[data-k="'+k+'"]');if(!f||!w)return;var list=$(".rf-rep-list",w);list.innerHTML="";(d.r[k].length?d.r[k]:[{}]).forEach(function(o){addRow(f,list,o)})});
+ $$("textarea").forEach(function(a){a.dispatchEvent(new Event("input"))});
+}catch(e){}}
+
+/* ====== LANGUAGE ====== */
+function setLang(l){lang=T[l]?l:"en";document.documentElement.lang=lang;
+ $$("[data-i]").forEach(function(e){var k=e.getAttribute("data-i");var v=t(k);if(/^drop/.test(k))e.innerHTML=v;else e.textContent=v});
+ $$("[data-isec]").forEach(function(e){e.textContent=t("sec").replace("{n}",e.getAttribute("data-isec"))});
+ $$(".rf-req").forEach(function(r){});
+ $$(".rf-lang-menu [data-lang]").forEach(function(b){b.setAttribute("aria-checked",b.dataset.lang===lang?"true":"false")});
+ $("#rfLangCur").textContent=lang.toUpperCase();if($("#rfSaved").textContent)$("#rfSaved").textContent="✓ "+t("saved");
+ document.title=(lang==="fr"?"Formulaire de candidature enseignant":"Teacher Application Form")+" | London Academy";
+ $$("textarea").forEach(function(a){var wc=document.getElementById(a.id+"_wc");if(wc)countWords(a,wc,150)});
+ $$(".rf-f.has-err").forEach(function(w){w.classList.remove("has-err")});alertMsg("");
+ try{localStorage.setItem("la-rf-lang",lang)}catch(e){}
+}
+
+/* ====== UI EFFECTS ====== */
+function effects(){
+ var nav=$("#rfNav"),top=$("#rfTop");
+ window.addEventListener("scroll",function(){var y=window.pageYOffset;nav.classList.toggle("is-scrolled",y>10);top.classList.toggle("show",y>500)},{passive:true});
+ top.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+ var lw=$("#rfLang"),lb=$("#rfLangBtn");
+ lb.addEventListener("click",function(e){e.stopPropagation();var o=lw.classList.toggle("open");lb.setAttribute("aria-expanded",o)});
+ document.addEventListener("click",function(){lw.classList.remove("open");lb.setAttribute("aria-expanded","false")});
+ $$(".rf-lang-menu [data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang)})});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")lw.classList.remove("open")});
+ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.06});$$(".rf-rv").forEach(function(x){io.observe(x)})}else $$(".rf-rv").forEach(function(x){x.classList.add("in")});
+ var card=$("#rfForm"),reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,fine=window.matchMedia&&matchMedia("(hover: hover) and (pointer: fine)").matches;
+ card.addEventListener("pointermove",function(e){var r=card.getBoundingClientRect();card.style.setProperty("--mx",(e.clientX-r.left)+"px");card.style.setProperty("--my",(e.clientY-r.top)+"px")});
+ // gentle tilt on the hero pills (small cards) and magnetic primary button
+ if(!reduce){
+  $$(".rf-pill").forEach(function(p){p.style.transition="transform .2s";p.addEventListener("pointermove",function(e){var r=p.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.transform="perspective(300px) rotateX("+(-y*10)+"deg) rotateY("+(x*10)+"deg)"});p.addEventListener("pointerleave",function(){p.style.transform=""})});
+  $$(".rf-mag").forEach(function(b){b.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.18)+"px,"+((e.clientY-r.top-r.height/2)*.3)+"px)"});b.addEventListener("pointerleave",function(){b.style.transform=""})});
+ }
+ var cur=$("#rfCur");
+ if(fine&&!reduce){document.addEventListener("pointermove",function(e){cur.classList.add("on");cur.style.transform="translate("+e.clientX+"px,"+e.clientY+"px)";var h=e.target.closest&&e.target.closest("a,button,.rf-opt,.rf-drop,.rf-step");cur.classList.toggle("big",!!h);var f=e.target.closest&&e.target.closest("input[type=text],input[type=email],input[type=tel],input[type=number],textarea,select");cur.style.opacity=f?"0":""});document.addEventListener("pointerleave",function(){cur.classList.remove("on")})}
+ // touch feedback
+ document.addEventListener("pointerdown",function(e){if(e.pointerType!=="touch"||reduce)return;var d=document.createElement("span");d.className="rf-tap";d.style.left=e.clientX+"px";d.style.top=e.clientY+"px";document.body.appendChild(d);setTimeout(function(){d.remove()},520)},{passive:true});
+}
+
+/* ====== INIT ====== */
+build();
+var qs=(location.search.match(/[?&]lang=(en|fr)/)||[])[1];var stored=null;try{stored=localStorage.getItem("la-rf-lang")}catch(e){}
+var nav=(navigator.language||"").slice(0,2)==="fr"?"fr":"en";
+loadDraft();
+setLang(qs||stored||(location.pathname.indexOf("/fr/")===0?"fr":nav==="fr"&&!stored?"en":"en"));
+applyShow();show(0);effects();
+$("#rfForm").addEventListener("change",function(){applyShow();saveDraft()});
+$("#rfForm").addEventListener("input",saveDraft);
+$("#rfForm").addEventListener("submit",function(e){e.preventDefault()});
+$("#rfNext").addEventListener("click",function(){if(cur<S.length-1){if(validate(cur))show(cur+1)}else submit()});
+$("#rfPrev").addEventListener("click",function(){if(cur>0)show(cur-1)});
+})();
+</script>
+</body>
+</html>
